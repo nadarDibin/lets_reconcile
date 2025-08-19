@@ -3,6 +3,11 @@ pandas>=2.0.0
 openpyxl>=3.1.0  # For Excel file support (.xlsx)
 xlrd>=2.0.1      # For legacy Excel file support (.xls)
 
+# Azure Document Intelligence for OCR processing
+azure-ai-documentintelligence>=1.0.0  # Azure OCR API
+azure-core>=1.29.0  # Azure core libraries
+python-dateutil>=2.8.2  # Date parsing and formatting
+
 # Optional: Additional dependencies for future development
 # numpy>=1.24.0  # For numerical operations
 # requests>=2.31.0  # For API calls to Azure Document Intelligence
