@@ -1,0 +1,962 @@
+{
+  "metadata": {
+    "title": "Invoice Loading Glossary",
+    "description": "Field definitions and validation rules for invoice processing",
+    "version": "4.0",
+    "total_fields": 59,
+    "service_categories": [
+      "Airport",
+      "ATC",
+      "GH",
+      "Fuel",
+      "Engineering",
+      "Aircraft Lease"
+    ]
+  },
+  "fields": {
+    "F010": {
+      "name": "Source File Name",
+      "description": "File Name of the Legal Invoice",
+      "type": "AlphaNumeric",
+      "mandatory": true,
+      "field_type": "Header",
+      "remarks": "",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F020": {
+      "name": "Invoice Number",
+      "description": "Invoice Number",
+      "type": "AlphaNumeric",
+      "mandatory": true,
+      "field_type": "Header",
+      "remarks": "Literal text identified on the document as Invoice Number should be populated.",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F030": {
+      "name": "Invoice Date",
+      "description": "Date of the Invoice in \"YYYY-MM-DD\" format",
+      "type": "DateTime",
+      "mandatory": true,
+      "field_type": "Header",
+      "remarks": "Invoice date as identified on the document.",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F040": {
+      "name": "Invoice Type",
+      "description": "\"I\" for invoice ,\"C\" for credit note",
+      "type": "AlphaNumeric",
+      "mandatory": true,
+      "field_type": "Header",
+      "remarks": "If there is an explicit text on the document 'Credit Note' or equivalent translation in a different language (identifying it as a Credit Note), Invoice Type should be C or else Invoice Type should be I.",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F050": {
+      "name": "Vendor",
+      "description": "Vendor Name",
+      "type": "AlphaNumeric",
+      "mandatory": true,
+      "field_type": "Header",
+      "remarks": "Vendor name needs to be identified based on the supplier details from the invoice.",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F060": {
+      "name": "Currency",
+      "description": "Invoice Currency",
+      "type": "AlphaNumeric",
+      "mandatory": true,
+      "field_type": "Header",
+      "remarks": "This can be 3 letter Currency code or Currency Name",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F220": {
+      "name": "Invoice Due Date",
+      "description": "Invoice Due Date in \"YYYY-MM-DD\" format",
+      "type": "DateTime",
+      "mandatory": false,
+      "field_type": "Header",
+      "remarks": "If Invoice Due Date is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F230": {
+      "name": "Payment Currency Code",
+      "description": "Valid payment currency code as defined in the master",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Header",
+      "remarks": "If Payment Currency Code is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F240": {
+      "name": "Payment Amount",
+      "description": "Total Payment Amount",
+      "type": "Numeric",
+      "mandatory": false,
+      "field_type": "Header",
+      "remarks": "If Payment Amount is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F250": {
+      "name": "Payment Exchange Rate",
+      "description": "Payment Exchange Rate",
+      "type": "Numeric",
+      "mandatory": false,
+      "field_type": "Header",
+      "remarks": "If Payment Exchange Rate is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F290": {
+      "name": "Header Tax 1",
+      "description": "Header Tax 1",
+      "type": "Numeric",
+      "mandatory": false,
+      "field_type": "Header",
+      "remarks": "If the Tax amount is reported on the invoice at the header level, then capture it else keep it as blank.",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F300": {
+      "name": "Header Tax 2",
+      "description": "Header Tax 2",
+      "type": "Numeric",
+      "mandatory": false,
+      "field_type": "Header",
+      "remarks": "If the Tax amount is reported on the invoice at the header level, then capture it else keep it as blank.",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F070": {
+      "name": "Line Item Detail Description",
+      "description": "Service Description on Invoice",
+      "type": "AlphaNumeric",
+      "mandatory": true,
+      "field_type": "Line Item",
+      "remarks": "Service Description on the invoice",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F090": {
+      "name": "Service Location",
+      "description": "Location where the service is provided",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If Service Location is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F100": {
+      "name": "Start Date",
+      "description": "Start Date of the service in \"YYYY-MM-DD\" format",
+      "type": "DateTime",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If Service Start Date is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F110": {
+      "name": "End Date",
+      "description": "End Date of the service in \"YYYY-MM-DD\" format",
+      "type": "DateTime",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If Service End Date is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F120": {
+      "name": "Quantity",
+      "description": "Quantity of the service",
+      "type": "Numeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If Quantity for the service is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F130": {
+      "name": "UOM",
+      "description": "Unit of Measurement for given Quantity",
+      "type": "Numeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If Quantity UOM for the service is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F140": {
+      "name": "Unit Price",
+      "description": "Unit Price of the service",
+      "type": "Numeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If Unit Price for the service is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F080": {
+      "name": "Charge Amount",
+      "description": "Total Charge Amount",
+      "type": "Numeric",
+      "mandatory": true,
+      "field_type": "Line Item",
+      "remarks": "The charge amount available against particular line item detail \nThousand separator should be removed and Decimal separator should be a 'Dot' ('.')\nNegative amounts should have a leading '-'  sign",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F190": {
+      "name": "Aircraft Type Code",
+      "description": "Aircraft Type Code",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If Aircraft Type code is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F200": {
+      "name": "Flight Number",
+      "description": "Flight Number",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If Flight Number is reported on the invoice then capture it else keep it as blank. If both arriving and departing are reported, capture departing.",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": false
+      }
+    },
+    "F201": {
+      "name": "Flight Number Arrival",
+      "description": "Flight Number Arrival",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If Both arriving and departing Flight Number is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": true,
+        "atc": false,
+        "gh": true,
+        "fuel": false,
+        "engineering": false,
+        "aircraft_lease": false
+      }
+    },
+    "F202": {
+      "name": "Flight Number Departure",
+      "description": "Flight Number Departure",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If Both arriving and departing Flight Number is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": true,
+        "atc": false,
+        "gh": true,
+        "fuel": false,
+        "engineering": false,
+        "aircraft_lease": false
+      }
+    },
+    "F210": {
+      "name": "Aircraft Registration No",
+      "description": "Aircraft Registration No",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If Aircraft Registration No is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F260": {
+      "name": "Flight Type",
+      "description": "Flight Type",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If Flight type is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": false,
+        "engineering": false,
+        "aircraft_lease": false
+      }
+    },
+    "F270": {
+      "name": "International Domestic Indicator - Flight",
+      "description": "INTERNATIONAL DOM INDICATOR - FLIGHT",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If INTERNATIONAL DOM INDICATOR - FLIGHT is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": false,
+        "engineering": false,
+        "aircraft_lease": false
+      }
+    },
+    "F280": {
+      "name": "Fuel Receipt Number",
+      "description": "Fuel Receipt Number",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If Fuel Receipt Number is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": false,
+        "atc": false,
+        "gh": false,
+        "fuel": true,
+        "engineering": false,
+        "aircraft_lease": false
+      }
+    },
+    "F310": {
+      "name": "Line Tax 1",
+      "description": "Line Tax 1",
+      "type": "Numeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If the Tax amount is reported on the invoice at the line level, then capture it else keep it as blank.",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F320": {
+      "name": "Line Tax 2",
+      "description": "Line Tax 2",
+      "type": "Numeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If the Tax amount is reported on the invoice at the line level, then capture it else keep it as blank.",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F330": {
+      "name": "Line Tax 3",
+      "description": "Line Tax 3",
+      "type": "Numeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If the Tax amount is reported on the invoice at the line level, then capture it else keep it as blank.",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F150": {
+      "name": "Additional Charge Name",
+      "description": "Name of the Additional charge",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If additional charge is reported on the invoice then capture it else keep it blank. Ex :- CAG Fee",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F160": {
+      "name": "Additional Charge Percent",
+      "description": "Percentage of  Additional charge applicable",
+      "type": "Numeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If additional charge percent is reported on the invoice then capture it else keep it blank. Ex :- CAG Fee(5%)",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F170": {
+      "name": "Chargeable Amount",
+      "description": "Amount on which charge is to be applied",
+      "type": "Numeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If additional charge is reported on the invoice then capture the Chargeable Amount on which Additonal Charge is applied, else keep it blank. Ex :- CAG Fee(5%)",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F180": {
+      "name": "Additional Charge Amount",
+      "description": "Final additional charge amount",
+      "type": "Numeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If additional charge is reported on the invoice then capture the Additional Charge Amount, else keep it blank. Ex :- CAG Fee(5%)",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F340": {
+      "name": "From Station",
+      "description": "From Station",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If the From Station is reported on the invoice at the line level, then capture it else keep it as blank.",
+      "service_categories": {
+        "airport": false,
+        "atc": true,
+        "gh": false,
+        "fuel": false,
+        "engineering": false,
+        "aircraft_lease": false
+      }
+    },
+    "F350": {
+      "name": "To Station",
+      "description": "To Station",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If the To Station is reported on the invoice at the line level, then capture it else keep it as blank.",
+      "service_categories": {
+        "airport": false,
+        "atc": true,
+        "gh": false,
+        "fuel": false,
+        "engineering": false,
+        "aircraft_lease": false
+      }
+    },
+    "F360": {
+      "name": "Max Take Off Weight",
+      "description": "Max Take Off Weight",
+      "type": "Numeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If MTOW is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": false,
+        "engineering": false,
+        "aircraft_lease": false
+      }
+    },
+    "F370": {
+      "name": "MTOW UOM",
+      "description": "MTOW UOM",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If MTOW UOM is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": false,
+        "engineering": false,
+        "aircraft_lease": false
+      }
+    },
+    "F380": {
+      "name": "Arrival Flight Number",
+      "description": "Arrival Flight Number",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If Arrival flight number is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": false,
+        "engineering": false,
+        "aircraft_lease": false
+      }
+    },
+    "F390": {
+      "name": "Departure Flight Number ",
+      "description": "Departure Flight Number ",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If Departure flight number is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": false,
+        "engineering": false,
+        "aircraft_lease": false
+      }
+    },
+    "F400": {
+      "name": "Country Code",
+      "description": "Country Code",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If Country code is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": false,
+        "atc": true,
+        "gh": false,
+        "fuel": false,
+        "engineering": false,
+        "aircraft_lease": false
+      }
+    },
+    "F410": {
+      "name": "Distance",
+      "description": "Distance",
+      "type": "Numeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If Distance is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": false,
+        "atc": true,
+        "gh": false,
+        "fuel": false,
+        "engineering": false,
+        "aircraft_lease": false
+      }
+    },
+    "F420": {
+      "name": "Distance UOM",
+      "description": "Distance UOM",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "Antwork can leave this field as blank",
+      "service_categories": {
+        "airport": false,
+        "atc": true,
+        "gh": false,
+        "fuel": false,
+        "engineering": false,
+        "aircraft_lease": false
+      }
+    },
+    "F430": {
+      "name": "Distance Factor",
+      "description": "Distance Factor",
+      "type": "Numeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If Distance Factor. is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": false,
+        "atc": true,
+        "gh": false,
+        "fuel": false,
+        "engineering": false,
+        "aircraft_lease": false
+      }
+    },
+    "F440": {
+      "name": "FIR",
+      "description": "FIR",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If FIR is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": false,
+        "atc": true,
+        "gh": false,
+        "fuel": false,
+        "engineering": false,
+        "aircraft_lease": false
+      }
+    },
+    "F450": {
+      "name": "FIR Country",
+      "description": "FIR Country",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If FIR Country is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": false,
+        "atc": true,
+        "gh": false,
+        "fuel": false,
+        "engineering": false,
+        "aircraft_lease": false
+      }
+    },
+    "F460": {
+      "name": "Flight Identifier",
+      "description": "Flight Identifier",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If Flight identifier is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": false,
+        "atc": true,
+        "gh": false,
+        "fuel": false,
+        "engineering": false,
+        "aircraft_lease": false
+      }
+    },
+    "F470": {
+      "name": "From Country",
+      "description": "From Country",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If From Country is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": false,
+        "atc": true,
+        "gh": false,
+        "fuel": false,
+        "engineering": false,
+        "aircraft_lease": false
+      }
+    },
+    "F480": {
+      "name": "To Country",
+      "description": "To Country",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If To Country is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": false,
+        "atc": true,
+        "gh": false,
+        "fuel": false,
+        "engineering": false,
+        "aircraft_lease": false
+      }
+    },
+    "F490": {
+      "name": "Great Circle Distance",
+      "description": "Great Circle Distance",
+      "type": "Numeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If Great Circle Distance is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": false,
+        "atc": true,
+        "gh": false,
+        "fuel": false,
+        "engineering": false,
+        "aircraft_lease": false
+      }
+    },
+    "F500": {
+      "name": "Route Code",
+      "description": "Route Code",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If Route Code is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": false,
+        "atc": true,
+        "gh": false,
+        "fuel": false,
+        "engineering": false,
+        "aircraft_lease": false
+      }
+    },
+    "F510": {
+      "name": "Weight Factor",
+      "description": "WEIGHT FACTOR",
+      "type": "Numeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If weight Factor is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": false,
+        "atc": true,
+        "gh": false,
+        "fuel": false,
+        "engineering": false,
+        "aircraft_lease": false
+      }
+    },
+    "F520": {
+      "name": "Pax Count",
+      "description": "Pax Count",
+      "type": "Numeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "Antwork can leave this field as blank",
+      "service_categories": {
+        "airport": true,
+        "atc": false,
+        "gh": true,
+        "fuel": false,
+        "engineering": false,
+        "aircraft_lease": false
+      }
+    },
+    "F530": {
+      "name": "PO Number",
+      "description": "PO Number",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Header/Line Item",
+      "remarks": "Literal text identified on the document as PO Number should be populated (example PO#).",
+      "service_categories": {
+        "airport": false,
+        "atc": false,
+        "gh": false,
+        "fuel": false,
+        "engineering": true,
+        "aircraft_lease": false
+      }
+    },
+    "F540": {
+      "name": "PO Line Item Number",
+      "description": "Refrence line item number in the purchase order",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Line Item",
+      "remarks": "If PO Line Item Number is reported on the invoice then capture it else keep it as blank",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F550": {
+      "name": "Adhoc Field 1",
+      "description": "Adhoc Field 1",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Header/Line Item",
+      "remarks": "To capture any adhoc field specific to the vendor/invoice format",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F551": {
+      "name": "Adhoc Field 2",
+      "description": "Adhoc Field 2",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Header/Line Item",
+      "remarks": "To capture any adhoc field specific to the vendor/invoice format",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    },
+    "F552": {
+      "name": "Adhoc Field 3",
+      "description": "Adhoc Field 3",
+      "type": "AlphaNumeric",
+      "mandatory": false,
+      "field_type": "Header/Line Item",
+      "remarks": "To capture any adhoc field specific to the vendor/invoice format",
+      "service_categories": {
+        "airport": true,
+        "atc": true,
+        "gh": true,
+        "fuel": true,
+        "engineering": true,
+        "aircraft_lease": true
+      }
+    }
+  }
+}

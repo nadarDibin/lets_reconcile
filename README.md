@@ -46,7 +46,7 @@ Achieves 99% accuracy through AI-powered document extraction, intelligent catego
 - Score < 70% → Rejection with reason
 
 ### 5. CATEGORIZATION ENGINE
-- Load glossary (Invoice_Loading_Glossary.xlsx)
+- Load glossary (resources/Invoice_Loading_Glossary.xlsx)
 - For each line item:
 - Step 1: Exact match lookup
 - Step 2: Fuzzy match (>90% similarity)
@@ -59,4 +59,48 @@ Achieves 99% accuracy through AI-powered document extraction, intelligent catego
 - Populate data into template
 - Apply formatting rules
 - Save to specified location
+
+## Project Structure
+
+```
+lets_reconcile/
+├── README.md
+├── requirements.txt                      # Python dependencies
+├── resources/
+│   ├── Invoice_Loading_Glossary.xlsx    # Master glossary (Excel format)
+│   └── Invoice_Loading_Glossary.json    # Generated JSON format
+└── scripts/
+    └── convert_glossary.py               # Excel to JSON converter
+```
+
+## Resources
+
+### Invoice Loading Glossary
+The `Invoice_Loading_Glossary.xlsx` file contains the categorization rules used by the system to classify invoice line items. This glossary enables:
+- Exact match lookups for known terms
+- Fuzzy matching for similar items (>90% similarity threshold)
+- Consistent categorization across all processed invoices
+- Easy updates to classification rules without code changes
+
+## Setup & Usage
+
+### Installing Dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### Converting Glossary to JSON
+The glossary conversion script generates JSON format from the master Excel file:
+
+```bash
+# Convert Excel to JSON
+python scripts/convert_glossary.py
+
+# Use custom input file
+python scripts/convert_glossary.py --input path/to/custom_glossary.xlsx
+```
+
+### Available Formats
+- **Excel (.xlsx)**: Master file for business users to edit
+- **JSON (.json)**: For API integration and programmatic access
 
